@@ -52,7 +52,21 @@ import {
 	ExpensesList,
 	UpdateExpenses,
 } from "../controllers/Expenses/ExpensesController.js";
-import { CreatePurchases } from "../controllers/Purchases/PurchasesController.js";
+import {
+	CreatePurchases,
+	PurchasesDelete,
+	PurchasesList,
+} from "../controllers/Purchases/PurchasesController.js";
+import {
+	CreateReturn,
+	ReturnDelete,
+	ReturnsList,
+} from "../controllers/Returns/ReturnsController.js";
+import {
+	CreateSales,
+	SaleDelete,
+	SalesList,
+} from "../controllers/Sales/SalesController.js";
 
 const router = express.Router();
 
@@ -120,8 +134,8 @@ router.get(
 router.get("/ExpenseTypesDropDown", AuthVerifyMiddleware, ExpenseTypesDropDown);
 
 // Expense
-router.post("/CreateExpenses", AuthVerifyMiddleware, CreateExpenses);
-router.post("/UpdateExpenses/:id", AuthVerifyMiddleware, UpdateExpenses);
+router.post("/CreateExpense", AuthVerifyMiddleware, CreateExpenses);
+router.post("/UpdateExpense/:id", AuthVerifyMiddleware, UpdateExpenses);
 router.get(
 	"/ExpensesList/:pageNo/:perpage/:searchKeyword",
 	AuthVerifyMiddleware,
@@ -138,6 +152,30 @@ router.get(
 );
 
 // Purchases
-router.post("/CreatePurchases", AuthVerifyMiddleware, CreatePurchases);
+router.post("/CreatePurchase", AuthVerifyMiddleware, CreatePurchases);
+router.get(
+	"/PurchasesList/:pageNo/:perpage/:searchKeyword",
+	AuthVerifyMiddleware,
+	PurchasesList
+);
+router.get("/PurchaseDelete/:id", AuthVerifyMiddleware, PurchasesDelete);
+
+// Sales
+router.post("/CreateSales", AuthVerifyMiddleware, CreateSales);
+router.get(
+	"/SalesList/:pageNo/:perpage/:searchKeyword",
+	AuthVerifyMiddleware,
+	SalesList
+);
+router.get("/SaleDelete/:id", AuthVerifyMiddleware, SaleDelete);
+
+// Return
+router.post("/CreateReturn", AuthVerifyMiddleware, CreateReturn);
+router.get(
+	"/ReturnsList/:pageNo/:perpage/:searchKeyword",
+	AuthVerifyMiddleware,
+	ReturnsList
+);
+router.get("/ReturnDelete/:id", AuthVerifyMiddleware, ReturnDelete);
 
 export default router;

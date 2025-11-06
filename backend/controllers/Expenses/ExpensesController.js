@@ -2,6 +2,7 @@ import DataModel from "../../models/Expenses/ExpensesModel.js";
 import CreateService from "../../services/common/CreateService.js";
 import UpdateService from "../../services/common/UpdateService.js";
 import ListOneJoinService from "../../services/common/ListOneJoinService.js";
+import DeleteService from "../../services/common/DeleteService.js";
 
 export const CreateExpenses = async (req, res) => {
 	const result = await CreateService(req, DataModel);
@@ -34,5 +35,10 @@ export const ExpensesList = async (req, res) => {
 		SearchArray,
 		JoinStage
 	);
+	res.status(200).json(result);
+};
+
+export const DeleteExpense = async (req, res) => {
+	const result = await DeleteService(req, DataModel);
 	res.status(200).json(result);
 };
